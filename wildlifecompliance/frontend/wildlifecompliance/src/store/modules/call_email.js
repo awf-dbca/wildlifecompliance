@@ -410,7 +410,17 @@ export const callemailStore = {
 
                 await dispatch("setCallEmail", savedCallEmail.body);
                 callId = savedCallEmail.body.id;
-
+                
+                if (crud === 'duplicate') {
+                    return window.location.href = "/internal/call_email/" + callId;
+                }
+                else if (crud !== 'create') {
+                    if (!internal) {
+                        await swal("Saved", "The record has been saved", "success");
+                    } else {
+                        return savedCallEmail;
+                    }
+                }
             } catch (err) {
                 //console.log(err);
                 if (internal) {
@@ -421,17 +431,7 @@ export const callemailStore = {
                 }
                 //return window.location.href = "/internal/call_email/";
             }
-            if (crud === 'duplicate') {
-                console.log("hello???")
-                return window.location.href = "/internal/call_email/" + callId;
-            }
-            else if (crud !== 'create') {
-                if (!internal) {
-                    await swal("Saved", "The record has been saved", "success");
-                } else {
-                    return savedCallEmail;
-                }
-            }
+            
             return savedCallEmail;
         },
         setAllocatedGroupList({ commit }, data) {
